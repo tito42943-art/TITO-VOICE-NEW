@@ -1,3 +1,4 @@
+
 workflows:
   tito-live-android:
     name: TITO LIVE Android
@@ -8,19 +9,23 @@ workflows:
       flutter: stable
 
     scripts:
-      - name: Check project location
+      - name: Find old Android embedding
         script: |
-          echo "=== PROJECT FILES ==="
-          pwd
-          ls -la
-          echo "=== ANDROID FILES ==="
-          ls -la android/app/src/main
+          echo "=== ALL ANDROID FILES ==="
+          find android -type f
+          echo "=== SEARCH OLD EMBEDDING ==="
+          grep -RniE 'io\.flutter\.app|io\.flutter\.view|registerWith|PluginRegistry\.Registrar|flutterEmbedding.*1' android || true
+          echo "=== MANIFEST ==="
+          cat android/app/src/main/AndroidManifest.xml
+          echo "=== MAIN ACTIVITY ==="
+          find android -name "MainActivity.*" -exec cat {} \;
 
       - name: Get Flutter packages
         script: flutter pub get
 
       - name: Build APK
-        script: flutter build apk --release -v
+        script: flutter build apk --release
 
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
+      
