@@ -1,3 +1,4 @@
+
 workflows:
   tito-live-android:
     name: TITO LIVE Android
@@ -6,8 +7,14 @@ workflows:
 
     environment:
       flutter: stable
+      android_signing:
+        - TITO_LIVE_KEYSTORE
 
     scripts:
+      - name: Set up local.properties
+        script: |
+          echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/android/local.properties"
+
       - name: Get Flutter packages
         script: flutter pub get
 
@@ -16,3 +23,4 @@ workflows:
 
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
+      
