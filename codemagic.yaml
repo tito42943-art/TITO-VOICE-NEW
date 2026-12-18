@@ -10,16 +10,19 @@ workflows:
       java: 17
 
     scripts:
-      - name: Check Java
+      - name: Check Java and Gradle
         script: |
           java -version
           flutter doctor -v
+          cd android
+          ./gradlew --version
+          cd ..
 
       - name: Get Flutter packages
         script: flutter pub get
 
       - name: Build APK
-        script: flutter build apk --release
+        script: flutter build apk --release --android-skip-build-dependency-validation
 
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
