@@ -1,0 +1,5 @@
+# TITO LIVE is a Flutter mobile app (Android builds run on Codemagic).
+# The website is the standalone static page in web/index.html, which needs
+# no build step, so Netlify publishes the web/ folder as-is.
+[build]
+  publish = "web"
