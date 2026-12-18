@@ -7,13 +7,11 @@ workflows:
 
     environment:
       flutter: stable
-      java: 17
 
     scripts:
-      - name: Check Java and Gradle
+      - name: Check versions
         script: |
           java -version
-          flutter doctor -v
           cd android
           ./gradlew --version
           cd ..
