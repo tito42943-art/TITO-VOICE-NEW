@@ -1,4 +1,3 @@
-
 workflows:
   tito-live-android:
     name: TITO LIVE Android
@@ -7,20 +6,21 @@ workflows:
 
     environment:
       flutter: stable
-      android_signing:
-        - TITO_LIVE_KEYSTORE
 
     scripts:
-      - name: Set up local.properties
+      - name: Check project location
         script: |
-          echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/android/local.properties"
+          echo "=== PROJECT FILES ==="
+          pwd
+          ls -la
+          echo "=== ANDROID FILES ==="
+          ls -la android/app/src/main
 
       - name: Get Flutter packages
         script: flutter pub get
 
-      - name: Build release APK
-        script: flutter build apk --release
+      - name: Build APK
+        script: flutter build apk --release -v
 
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
-      
