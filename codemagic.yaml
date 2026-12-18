@@ -7,19 +7,14 @@ workflows:
 
     environment:
       flutter: stable
+      android_signing:
+        - TITO_LIVE_KEYSTORE
 
     scripts:
-      - name: Check versions
-        script: |
-          java -version
-          cd android
-          ./gradlew --version
-          cd ..
-
       - name: Get Flutter packages
         script: flutter pub get
 
-      - name: Build APK
+      - name: Build signed release APK
         script: flutter build apk --release
 
     artifacts:
